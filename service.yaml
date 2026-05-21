@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-05-21T14:46:08Z"
+  finalizers:
+  - service.kubernetes.io/load-balancer-cleanup
+  labels:
+    app: hello-world
+  name: hello-world
+  namespace: default
+  resourceVersion: "5798"
+  uid: f7ed36f3-7542-4310-9d11-d7cf4f75956b
+spec:
+  allocateLoadBalancerNodePorts: true
+  clusterIP: 172.20.230.93
+  clusterIPs:
+  - 172.20.230.93
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 32351
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: hello-world
+  sessionAffinity: None
+  type: LoadBalancer
+status:
+  loadBalancer:
+    ingress:
+    - hostname: af7ed36f3754243109d11d7cf4f75956-1384700731.us-east-1.elb.amazonaws.com
